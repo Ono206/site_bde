@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BDE ULC-Icam — Portail Académique & Entraide</title>
+  <!-- Google Fonts : Plus Jakarta Sans, Inter & Comic Relief -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#b72328',
+            'primary-dark': '#911a1e',
+            accent: '#ee9e26',
+            'accent-dark': '#d48617',
+            'accent-soft': '#fff5e3',
+            dark: '#1f1f1f',
+            anthracite: '#3a3a3a',
+            muted: '#5c5c5c',
+            borderline: '#e5e2dc',
+            silverline: '#d5d3cf',
+            soft: '#faf8f5',
+          },
+          fontFamily: {
+            serif: ['"Comic Relief"', '"Mona Home"', '"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+            sans: ['"Comic Relief"', '"Mona Home"', '"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 18px 45px rgba(31, 31, 31, 0.06)',
+            card: '0 12px 32px rgba(31, 31, 31, 0.05)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Déclaration de la police locale Mona Home Police */
+    @font-face {
+      font-family: "Mona Home";
+      src: url("MonaHome.otf") format("opentype");
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --font-main: "Comic Relief", "Mona Home", "Plus Jakarta Sans", "Inter", sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-main);
+    }
+
+    body, button, input, select, textarea {
+      font-family: var(--font-main);
+      color: #1f1f1f;
+      background-color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Forme organique & ombre portée renforcée de la Hero Section */
+    .hero-blob {
+      border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+      box-shadow:
+        0 34px 70px -12px rgba(20, 20, 20, 0.34),
+        0 18px 36px -14px rgba(183, 35, 40, 0.24),
+        0 0 0 1px rgba(255, 255, 255, 0.7);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .hero-blob:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow:
+        0 42px 85px -12px rgba(20, 20, 20, 0.40),
+        0 22px 44px -14px rgba(183, 35, 40, 0.30);
+    }
+
+    /* Carte créative organique pour la Bibliothèque Collaborative */
+    .library-card-blob {
+      border-radius: 36px 84px 36px 84px;
+      box-shadow:
+        0 28px 60px -12px rgba(31, 31, 31, 0.22),
+        0 14px 30px -10px rgba(238, 158, 38, 0.20);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .library-card-blob:hover {
+      transform: translateY(-8px);
+      box-shadow:
+        0 36px 75px -12px rgba(31, 31, 31, 0.28),
+        0 18px 36px -10px rgba(183, 35, 40, 0.22);
+    }
+
+    /* Animation douce des points flottants */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .dot-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .dot-float-delay {
+      animation: floatSlow 6.5s ease-in-out 1.2s infinite;
+    }
+
+    /* Grand coin inférieur droit arrondi style maquette pour les 4 piliers */
+    .pillar-card {
+      border-radius: 10px 10px 60px 10px;
+    }
+
+    /* === TRANSITIONS DE SECTION (SCROLL REVEAL DIRECTIONNEL) === */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(72px) scale(0.96);
+      transition:
+        opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .reveal-section.from-top:not(.is-visible) {
+      transform: translateY(-72px) scale(0.96);
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(48px) scale(0.96);
+      transition:
+        opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-item.from-top:not(.is-visible) {
+      transform: translateY(-48px) scale(0.96);
+    }
+
+    .reveal-section.is-visible .reveal-item,
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.25s; }
+    .delay-3 { transition-delay: 0.4s; }
+    .delay-4 { transition-delay: 0.55s; }
+
+    /* === PARALLAXE SUR LES CARTES ASYMÉTRIQUES === */
+    .parallax-card {
+      will-change: transform;
+      transition: transform 0.12s ease-out;
+    }
+
+    /* === MENU MOBILE ASIDE (PANNEAU LATÉRAL DROIT) === */
+    #mobile-aside {
+      transform: translateX(100%);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #mobile-aside.is-open {
+      transform: translateX(0);
+    }
+    #mobile-aside .aside-link {
+      opacity: 0;
+      transform: translateX(28px);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+    }
+    #mobile-aside.is-open .aside-link {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    #mobile-aside.is-open .aside-link:nth-child(1) { transition-delay: 0.08s; }
+    #mobile-aside.is-open .aside-link:nth-child(2) { transition-delay: 0.14s; }
+    #mobile-aside.is-open .aside-link:nth-child(3) { transition-delay: 0.20s; }
+    #mobile-aside.is-open .aside-link:nth-child(4) { transition-delay: 0.26s; }
+    #mobile-aside.is-open .aside-link:nth-child(5) { transition-delay: 0.32s; }
+
+    /* === RIDEAU DE TRANSITION DE SECTION (bg-soft #faf8f5) === */
+    #section-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: #faf8f5;
+      color: #1f1f1f;
+      border-top: 1px solid #e5e2dc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transform: translateY(100%);
+      transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+      will-change: transform;
+    }
+    #section-curtain.cover {
+      transform: translateY(0%);
+      pointer-events: auto;
+    }
+    #section-curtain.exit-up {
+      transform: translateY(-100%);
+    }
+    #section-curtain.no-transition {
+      transition: none !important;
+    }
+    #section-curtain .curtain-label {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.3s ease 0.15s, transform 0.35s ease 0.15s;
+    }
+    #section-curtain.cover .curtain-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-section,
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .parallax-card {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-dark antialiased">
+
+  <!-- Rideau de transition de section (fond bg-soft #faf8f5) -->
+  <div id="section-curtain" aria-hidden="true">
+    <div class="curtain-label text-center px-6">
+      <span class="block text-[11px] font-bold uppercase tracking-[0.2em] text-accent-dark mb-2">BDE ULC-Icam</span>
+      <p id="curtain-title" class="text-2xl sm:text-4xl font-bold text-dark"></p>
+    </div>
+  </div>
+
+  <!-- Notification Toast (Remplace alert()) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="bg-dark text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border border-white/10 max-w-sm">
+      <span id="toast-dot" class="w-2.5 h-2.5 rounded-full bg-accent shrink-0"></span>
+      <p id="toast-message" class="text-sm font-medium"></p>
+    </div>
+  </div>
+
+  <!-- Backdrop flouté pour le menu mobile -->
+  <div id="mobile-backdrop" class="fixed inset-0 z-40 bg-dark/40 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden"></div>
+
+  <!-- Menu Mobile Aside à droite -->
+  <aside id="mobile-aside" aria-label="Menu de navigation mobile" class="fixed top-0 right-0 z-50 h-full w-72 sm:w-80 bg-white shadow-2xl border-l border-borderline flex flex-col justify-between p-6 lg:hidden">
+    <div>
+      <div class="flex items-center justify-between pb-6 border-b border-borderline">
+        <span class="font-bold text-lg text-dark">BDE ULC-<span class="text-primary">Icam</span></span>
+        <button id="mobile-close-btn" type="button" aria-label="Fermer le menu" class="p-2 rounded-xl text-anthracite hover:bg-soft transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <nav class="mt-8 flex flex-col gap-5 text-base font-semibold uppercase tracking-wider text-anthracite">
+        <a href="#accueil" class="aside-link hover:text-primary py-1">Accueil</a>
+        <a href="#ressources" class="aside-link hover:text-primary py-1">Ressources</a>
+        <a href="#problemes" class="aside-link hover:text-primary py-1">Problèmes & suivi</a>
+        <a href="#avis" class="aside-link hover:text-primary py-1">Donner son avis</a>
+        <a href="#ressources" class="aside-link mt-4 text-center bg-primary hover:bg-primary-dark text-white text-xs font-bold uppercase tracking-wider px-5 py-3.5 rounded-full shadow-sm">
+          Déposer une ressource
+        </a>
+      </nav>
+    </div>
+    <p class="text-xs text-muted text-center">Portail académique • Kinshasa</p>
+  </aside>
+
+  <!-- 1. EN-TÊTE (HEADER) STICKY -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-borderline/60">
+    <div class="max-w-[1180px] mx-auto px-4 sm:px-6 h-16 md:h-20 flex items-center justify-between gap-4">
+      <a href="#accueil" class="flex items-center gap-3 shrink-0 group">
+        <img src="https://i.postimg.cc/kgx5jSzs/logo-bde.png" alt="logo du BDE ULC-ICAM" class="h-[60px] md:h-[74px] w-auto" onerror="this.src='https://placehold.co/160x60/faf8f5/b72328?text=BDE+ULC-Icam'" />
+      </a>
+
+      <!-- Navigation Desktop -->
+      <nav class="hidden lg:flex items-center gap-7 text-[13px] font-semibold uppercase tracking-wider text-anthracite">
+        <a href="#accueil" class="hover:text-primary transition-colors">Accueil</a>
+        <a href="#ressources" class="hover:text-primary transition-colors">Ressources</a>
+        <a href="#problemes" class="hover:text-primary transition-colors">Problèmes & suivi</a>
+        <a href="#avis" class="hover:text-primary transition-colors">Donner son avis</a>
+      </nav>
+
+      <!-- Bouton principal Rouge BDE -->
+      <div class="hidden sm:flex items-center gap-4 shrink-0">
+        <a href="#ressources" class="bg-primary hover:bg-primary-dark text-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-full transition-all hover:-translate-y-0.5 shadow-sm">
+          Déposer
+        </a>
+      </div>
+
+      <!-- Bouton Menu Mobile -->
+      <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" class="lg:hidden p-2.5 rounded-xl text-anthracite hover:bg-soft">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. SECTION HERO -->
+    <section id="accueil" data-section-title="Accueil" class="relative overflow-hidden py-14 sm:py-20 lg:py-24 bg-white"
+             style="background-image: radial-gradient(circle at 12% 30%, #faf8f5 0%, transparent 45%), radial-gradient(circle at 86% 62%, #fff5e3 0%, transparent 45%);">
+      <div class="max-w-[1180px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative">
+        <div class="lg:col-span-6 relative z-10 text-center lg:text-left">
+          <span class="hidden sm:block absolute -top-6 right-16 w-4 h-4 rounded-full bg-accent dot-float"></span>
+          <span class="hidden sm:block absolute top-1/2 -left-6 w-2.5 h-2.5 rounded-full bg-silverline dot-float-delay"></span>
+
+          <span class="inline-block text-[11px] font-bold uppercase tracking-[0.18em] text-accent-dark mb-4">
+            Bureau des Étudiants • ULC-Icam Kinshasa
+          </span>
+          <h1 class="font-serif font-bold text-4xl sm:text-5xl lg:text-[62px] leading-[1.08] tracking-tight text-dark mb-6">
+            L'excellence <br class="hidden sm:block" />académique <br class="hidden sm:block" />commence par <br class="hidden sm:block" /><span class="text-primary">l'entraide</span>
+          </h1>
+          <p class="text-muted text-base sm:text-lg max-w-md mx-auto lg:mx-0 mb-8 leading-relaxed">
+            Accédez aux cours, TD, examens corrigés et guides partagés par la communauté ULC-Icam. Signalez un souci et suivez sa résolution en toute transparence.
+          </p>
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <a href="#ressources" class="bg-primary hover:bg-primary-dark text-white text-xs font-bold uppercase tracking-wider px-8 py-4 rounded-full transition-all hover:-translate-y-0.5 shadow-md">
+              Explorer les ressources
+            </a>
+            <a href="#problemes" class="border-2 border-anthracite/20 hover:border-primary text-dark hover:text-primary text-xs font-bold uppercase tracking-wider px-7 py-3.5 rounded-full transition-all">
+              Signaler un souci
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 relative flex justify-center">
+          <span class="absolute top-6 right-4 sm:right-10 w-3.5 h-3.5 rounded-full bg-primary dot-float z-20"></span>
+          <span class="absolute bottom-8 left-4 sm:left-8 w-3.5 h-3.5 rounded-full bg-primary dot-float-delay z-20"></span>
+          <span class="absolute bottom-2 right-16 w-4 h-4 rounded-full bg-accent dot-float z-20"></span>
+
+          <div class="hero-blob w-full max-w-[490px] aspect-[1/0.96] overflow-hidden bg-soft relative border-4 border-white shadow-2xl">
+            <img
+              src="peak.jpg"
+              alt="Étudiants ULC-Icam collaborant ensemble"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/600x580/b72328/ffffff?text=BDE+ULC-Icam'"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECTION 4 PILIERS -->
+    <section class="reveal-section py-20 bg-white">
+      <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+        <div class="reveal-item delay-1 text-center max-w-xl mx-auto mb-14">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-accent-dark mb-2.5">
+            Notre engagement
+          </span>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl text-dark mb-3">
+            Agir pour la réussite de tous
+          </h2>
+          <p class="text-muted text-sm sm:text-base">
+            Quatre piliers concrets portés par le BDE ULC-Icam pour accompagner chaque étudiant durant tout son cursus.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="reveal-item delay-1 pillar-card bg-white p-8 text-center shadow-soft border border-borderline/60 hover:-translate-y-1.5 transition-transform duration-300">
+            <div class="w-14 h-14 rounded-2xl bg-accent-soft text-accent-dark flex items-center justify-center mx-auto mb-5">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <h3 class="font-serif font-bold text-lg text-dark mb-2.5">Accès libre</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Une bibliothèque centralisée de cours, TD et annales corrigées accessibles 24h/24 gratuitement.
+            </p>
+          </div>
+
+          <div class="reveal-item delay-2 pillar-card bg-white p-8 text-center shadow-soft border border-borderline/60 hover:-translate-y-1.5 transition-transform duration-300">
+            <div class="w-14 h-14 rounded-2xl bg-accent-soft text-accent-dark flex items-center justify-center mx-auto mb-5">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif font-bold text-lg text-dark mb-2.5">Entraide étudiante</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Du tutorat entre promotions, des groupes de révision et le partage des meilleures méthodes.
+            </p>
+          </div>
+
+          <div class="reveal-item delay-3 pillar-card bg-white p-8 text-center shadow-soft border border-borderline/60 hover:-translate-y-1.5 transition-transform duration-300">
+            <div class="w-14 h-14 rounded-2xl bg-accent-soft text-accent-dark flex items-center justify-center mx-auto mb-5">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif font-bold text-lg text-dark mb-2.5">Suivi transparent</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Chaque problème signalé reçoit un statut clair (En attente, En cours, Résolu) suivi par le BDE.
+            </p>
+          </div>
+
+          <div class="reveal-item delay-4 pillar-card bg-white p-8 text-center shadow-soft border border-borderline/60 hover:-translate-y-1.5 transition-transform duration-300">
+            <div class="w-14 h-14 rounded-2xl bg-accent-soft text-accent-dark flex items-center justify-center mx-auto mb-5">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+              </svg>
+            </div>
+            <h3 class="font-serif font-bold text-lg text-dark mb-2.5">Ressources vérifiées</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Des supports sélectionnés et partagés par les étudiants pour garantir qualité et pertinence.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECTION À PROPOS / MISSION -->
+    <section class="reveal-section py-20 bg-soft relative overflow-hidden">
+      <div class="max-w-[1180px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+        <div class="reveal-item delay-1 relative h-[380px] sm:h-[420px] flex items-center justify-center">
+          <span class="absolute top-10 left-10 w-3.5 h-3.5 rounded-full bg-primary dot-float"></span>
+          <span class="absolute bottom-12 right-12 w-3.5 h-3.5 rounded-full bg-accent dot-float-delay"></span>
+          <span class="absolute top-1/2 left-4 w-2.5 h-2.5 rounded-full bg-silverline dot-float"></span>
+
+          <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full overflow-hidden border-[6px] border-white shadow-2xl z-10 bg-neutral-200">
+            <img
+              src="hero_ulc.jpg"
+              alt="Étudiants travaillant sur un projet d'ingénierie"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/400x400/1f1f1f/ffffff?text=Campus'"
+            />
+          </div>
+          <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden border-[4px] border-white shadow-xl absolute top-4 right-2 sm:right-8 z-20 bg-neutral-200">
+            <img
+              src="boss.jpg"
+              alt="Travail de groupe"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/200x200/ee9e26/ffffff?text=Savoir'"
+            />
+          </div>
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-[3px] border-white shadow-xl absolute bottom-6 left-2 sm:left-8 z-20 bg-neutral-200">
+            <img
+              src="doyen.jpg"
+              alt="Étudiante concentrée"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/180x180/b72328/ffffff?text=Entraide'"
+            />
+          </div>
+        </div>
+
+        <div class="reveal-item delay-2">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-accent-dark mb-3">
+            À propos du BDE
+          </span>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-[42px] leading-[1.16] text-dark mb-5">
+            Changer le campus par le savoir
+          </h2>
+          <p class="font-semibold text-anthracite mb-4">
+            Notre promesse : offrir à chaque étudiant de l'ULC-Icam un espace fiable pour apprendre, partager et être écouté.
+          </p>
+          <p class="text-muted text-sm sm:text-base leading-relaxed mb-8">
+            Le Bureau des Étudiants fédère les promotions autour de la solidarité et de l'excellence. Qu'il s'agisse de réviser les mathématiques, de préparer un examen de thermodynamique ou de faire remonter une amélioration nécessaire sur le campus, ce portail est le vôtre.
+          </p>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#ressources" class="bg-primary hover:bg-primary-dark text-white text-xs font-bold uppercase tracking-wider px-7 py-3.5 rounded-full transition-all hover:-translate-y-0.5 shadow-sm">
+              Découvrir la bibliothèque
+            </a>
+            <a href="#avis" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-anthracite hover:text-primary transition-colors px-4 py-3">
+              Donner mon avis →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECTION BIBLIOTHÈQUE COLLABORATIVE -->
+    <section id="ressources" data-section-title="Ressources" class="reveal-section py-20 bg-white relative overflow-hidden">
+      <div class="max-w-[960px] mx-auto px-4 sm:px-6">
+        <div class="reveal-item delay-1 text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-accent-dark mb-3">
+            Partage & Entraide
+          </span>
+          <h2 class="font-bold text-3xl sm:text-4xl lg:text-[44px] leading-[1.16] text-dark mb-5">
+            La Bibliothèque <span class="text-primary">Collaborative</span>
+          </h2>
+          <p class="text-muted text-sm sm:text-base leading-relaxed mb-4">
+            Pensée comme un véritable hub académique dédié aux étudiants de l'ULC-Icam, la bibliothèque collaborative est une application web qui centralise l'ensemble des cours, TD, TP, annales corrigées et résumés validés par vos pairs.
+          </p>
+          <p class="text-muted text-sm sm:text-base leading-relaxed mb-8">
+            Son rôle est simple : briser l'isolement face aux révisions, favoriser l'entraide durable entre promotions et vous offrir un accès rapide, structuré et disponible à tout moment pour préparer sereinement vos examens.
+          </p>
+        </div>
+
+        <div class="reveal-item delay-2 max-w-3xl mx-auto">
+          <a href="#bibliotheque-app" class="group block relative library-card-blob h-[400px] lg:h-[450px] w-full overflow-hidden border-4 border-white bg-dark">
+            <img
+              src="canicius.jpeg"
+              alt="Accéder à la Bibliothèque Collaborative BDE ULC-Icam"
+              onerror="this.src='https://placehold.co/1200x675/1f1f1f/ee9e26?text=Bibliotheque+Collaborative'"
+              class="w-full h-full object-cover object-center opacity-85 group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/30 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div class="flex items-center justify-center sm:justify-start flex-col gap-2">
+                <p class="text-white font-bold text-xl sm:text-2xl">Explorer les ressources</p>
+              </div>
+              <span class="inline-flex items-center justify-center gap-2 bg-white text-dark group-hover:bg-accent group-hover:text-white text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-full transition-colors shrink-0">
+                Accéder ↗
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <div class="reveal-item delay-3 text-center max-w-2xl mx-auto mt-12">
+          <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
+            <a href="#bibliotheque-app"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white text-xs font-bold uppercase tracking-wider px-8 py-4 rounded-full transition-all hover:-translate-y-0.5 shadow-md">
+              Déposer une ressource
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECTION PROBLÈMES & SUIVI -->
+    <section id="problemes" data-section-title="Problèmes & Suivi" class="reveal-section py-24 bg-soft">
+      <div class="max-w-[1120px] mx-auto px-4 sm:px-6 space-y-20">
+        <div class="reveal-item delay-1 text-center max-w-2xl mx-auto">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-accent-dark mb-2.5">
+            Écoute & Transparence
+          </span>
+          <h2 class="font-bold text-3xl sm:text-4xl lg:text-[42px] text-dark mb-3">
+            Problèmes & Suivi
+          </h2>
+          <p class="text-muted text-sm sm:text-base">
+            Remontez vos préoccupations académiques ou matérielles et consultez en direct l'avancement des demandes traitées par le BDE.
+          </p>
+        </div>
+
+        <!-- Ligne 1 : Carte Signalement à GAUCHE / Texte à DROITE -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-center">
+          <a href="#formulaire-signalement" target="_blank" rel="noopener noreferrer"
+             data-parallax="-0.09"
+             class="parallax-card reveal-item delay-1 group relative block h-[320px] sm:h-[360px] overflow-hidden rounded-tl-[80px] rounded-tr-[20px] rounded-br-[20px] rounded-bl-[20px] border-4 border-white bg-dark shadow-[0_28px_60px_-14px_rgba(31,31,31,0.28),0_14px_30px_-10px_rgba(183,35,40,0.28)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_36px_75px_-14px_rgba(31,31,31,0.34),0_18px_36px_-10px_rgba(183,35,40,0.35)]">
+            <img
+              src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=1000&q=80"
+              alt="Signaler un problème au BDE ULC-Icam"
+              onerror="this.src='https://placehold.co/900x600/b72328/ffffff?text=Signaler+un+probleme'"
+              class="w-full h-full object-cover object-center opacity-70 group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/95 via-primary/45 to-dark/25"></div>
+            <div class="absolute inset-0 p-7 sm:p-9 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="inline-block bg-primary text-white text-[10px] font-bold uppercase tracking-[0.14em] px-3.5 py-1.5 rounded-full shadow-sm">
+                  Formulaire externe
+                </span>
+                <span class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md text-white flex items-center justify-center border border-white/25">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                  </svg>
+                </span>
+              </div>
+              <div>
+                <h3 class="font-bold text-2xl sm:text-3xl text-white mb-4">Signaler un problème</h3>
+                <span class="inline-flex items-center gap-2 bg-white text-dark group-hover:bg-primary group-hover:text-white text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-full transition-colors">
+                  Remplir le formulaire ↗
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <div class="reveal-item delay-2 space-y-4">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-[0.15em] text-primary bg-red-50 px-3 py-1 rounded-full">
+              Étape 01 • Remontée
+            </span>
+            <h3 class="font-bold text-2xl sm:text-3xl text-dark leading-tight">
+              Comment faire un signalement ?
+            </h3>
+            <p class="text-muted text-sm sm:text-base leading-relaxed">
+              Vous constatez une panne matérielle en salle, un souci de Wi-Fi, un manque de support pédagogique ou une situation liée à la vie étudiante ? Cliquez sur la carte pour ouvrir notre formulaire externe sécurisé.
+            </p>
+            <p class="text-muted text-sm sm:text-base leading-relaxed">
+              Décrivez brièvement le lieu et le contexte (de façon anonyme ou nominative). Chaque soumission est directement transmise au pôle concerné du BDE pour une prise en charge rapide.
+            </p>
+            <div class="pt-2">
+              <a href="#formulaire-signalement" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-primary-dark transition-colors">
+                Accéder au signalement →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ligne 2 : Texte à GAUCHE / Carte Suivi à DROITE -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-center">
+          <div class="reveal-item delay-2 space-y-4 order-2 md:order-1">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-[0.15em] text-accent-dark bg-accent-soft px-3 py-1 rounded-full">
+              Étape 02 • Transparence
+            </span>
+            <h3 class="font-bold text-2xl sm:text-3xl text-dark leading-tight">
+              Suivre l'avancement en temps réel
+            </h3>
+            <p class="text-muted text-sm sm:text-base leading-relaxed">
+              Plus besoin d'attendre sans nouvelles : consultez notre tableau de suivi externe mis à jour en continu par l'équipe du BDE ULC-Icam.
+            </p>
+            <p class="text-muted text-sm sm:text-base leading-relaxed">
+              Vous y retrouvez le statut exact de chaque demande (<strong class="text-anthracite">reçu</strong>, <strong class="text-anthracite">en cours de traitement</strong> ou <strong class="text-anthracite">résolu</strong>) ainsi que les réponses officielles et les délais estimés.
+            </p>
+            <div class="pt-2">
+              <a href="#tableau-suivi" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 text-sm font-bold text-accent-dark hover:text-primary transition-colors">
+                Consulter le tableau →
+              </a>
+            </div>
+          </div>
+
+          <a href="#tableau-suivi" target="_blank" rel="noopener noreferrer"
+             data-parallax="0.09"
+             class="parallax-card reveal-item delay-1 order-1 md:order-2 group relative block h-[320px] sm:h-[360px] overflow-hidden rounded-tl-[20px] rounded-tr-[20px] rounded-br-[80px] rounded-bl-[20px] border-4 border-white bg-dark shadow-[0_28px_60px_-14px_rgba(31,31,31,0.28),0_14px_30px_-10px_rgba(238,158,38,0.28)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_36px_75px_-14px_rgba(31,31,31,0.34),0_18px_36px_-10px_rgba(238,158,38,0.35)]">
+            <img
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80"
+              alt="Consulter le tableau de suivi en temps réel"
+              onerror="this.src='https://placehold.co/900x600/1f1f1f/ee9e26?text=Tableau+de+suivi'"
+              class="w-full h-full object-cover object-center opacity-65 group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/55 to-accent/35"></div>
+            <div class="absolute inset-0 p-7 sm:p-9 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="inline-block bg-accent text-white text-[10px] font-bold uppercase tracking-[0.14em] px-3.5 py-1.5 rounded-full shadow-sm">
+                  Suivi en direct
+                </span>
+                <span class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md text-white flex items-center justify-center border border-white/25">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-6m4 6V7m4 10v-3M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  </svg>
+                </span>
+              </div>
+              <div>
+                <h3 class="font-bold text-2xl sm:text-3xl text-white mb-4">Tableau de suivi</h3>
+                <span class="inline-flex items-center gap-2 bg-white text-dark group-hover:bg-accent group-hover:text-white text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-full transition-colors">
+                  Voir l'avancement ↗
+                </span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SECTION DONNER SON AVIS -->
+    <section id="avis" data-section-title="Donner son avis" class="reveal-section py-20 bg-soft">
+      <div class="max-w-[1000px] mx-auto px-4 sm:px-6">
+        <div class="reveal-item delay-1 text-center max-w-xl mx-auto mb-10">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-accent-dark mb-2.5">
+            Votre voix compte
+          </span>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl text-dark mb-3">
+            Donner son avis
+          </h2>
+          <p class="text-muted text-sm sm:text-base">
+            Évaluez votre expérience sur le portail et consultez les retours des autres étudiants.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <form id="feedback-form" class="reveal-item delay-2 lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-borderline/60 space-y-5">
+            <div class="flex flex-col items-center justify-center py-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-muted mb-3">Votre note</span>
+              <div id="star-rating" class="flex items-center gap-2 text-silverline cursor-pointer">
+                <button type="button" data-value="1" class="star-btn p-1 transition-transform hover:scale-110" aria-label="1 étoile">
+                  <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                </button>
+                <button type="button" data-value="2" class="star-btn p-1 transition-transform hover:scale-110" aria-label="2 étoiles">
+                  <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                </button>
+                <button type="button" data-value="3" class="star-btn p-1 transition-transform hover:scale-110" aria-label="3 étoiles">
+                  <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                </button>
+                <button type="button" data-value="4" class="star-btn p-1 transition-transform hover:scale-110" aria-label="4 étoiles">
+                  <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                </button>
+                <button type="button" data-value="5" class="star-btn p-1 transition-transform hover:scale-110" aria-label="5 étoiles">
+                  <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-anthracite mb-2">Votre nom (optionnel)</label>
+              <input id="feedback-author" type="text" placeholder="Ex: Sarah K. • Prépa 2"
+                     class="w-full px-4 py-2.5 rounded-xl bg-soft border border-borderline text-sm focus:outline-none focus:border-primary" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-anthracite mb-2">Votre commentaire *</label>
+              <textarea id="feedback-comment" rows="3" required placeholder="Une suggestion, un encouragement ou une amélioration ?"
+                        class="w-full px-4 py-3 rounded-xl bg-soft border border-borderline text-sm focus:outline-none focus:border-primary resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-accent hover:bg-accent-dark text-white text-xs font-bold uppercase tracking-wider py-4 rounded-full transition-all hover:-translate-y-0.5 shadow-sm">
+              Publier mon avis
+            </button>
+          </form>
+
+          <div class="reveal-item delay-3 lg:col-span-6 space-y-4">
+            <h3 class="font-serif font-bold text-xl text-dark mb-2">Retours récents</h3>
+            <div id="reviews-list" class="space-y-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. PIED DE PAGE (FOOTER) CRÉATIF -->
+  <footer class="relative overflow-hidden bg-dark text-white">
+    <!-- Séparation en vague incurvée vers la partie sombre -->
+    <div class="relative bg-soft leading-none pointer-events-none">
+      <svg class="w-full h-12 sm:h-16 md:h-20 block" viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0 20C360 100 1080 100 1440 20V100H0V20Z" fill="#1f1f1f"/>
+      </svg>
+    </div>
+
+    <!-- Corps principal du Footer en colonnes -->
+    <div class="max-w-[1180px] mx-auto px-4 sm:px-6 pt-14 pb-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+        <!-- Colonne 1 : Identité BDE -->
+        <div class="lg:col-span-4 space-y-4">
+          <a href="#accueil" class="inline-flex items-center gap-3 group">
+            <svg class="w-9 h-9 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="18" r="7" fill="#b72328"/>
+              <path d="M35 30C42 23 58 23 65 30L60 40C54 35 46 35 40 40L35 30Z" fill="#b72328"/>
+              <circle cx="80" cy="40" r="7" fill="#ee9e26"/>
+              <path d="M71 29C79 34 83 48 79 58L68 55C71 48 68 41 63 36L71 29Z" fill="#ee9e26"/>
+              <circle cx="69" cy="79" r="7" fill="#b72328"/>
+              <path d="M76 64C74 74 63 82 52 83L51 72C59 71 65 66 66 59L76 64Z" fill="#b72328"/>
+              <circle cx="31" cy="79" r="7" fill="#ee9e26"/>
+              <path d="M48 83C37 82 26 74 24 64L34 59C35 66 41 71 49 72L48 83Z" fill="#ee9e26"/>
+              <circle cx="20" cy="40" r="7" fill="#b72328"/>
+              <path d="M21 58C17 48 21 34 29 29L37 36C32 41 29 48 32 55L21 58Z" fill="#b72328"/>
+            </svg>
+            <span class="font-serif font-bold text-2xl text-white">BDE ULC-<span class="text-accent">Icam</span></span>
+          </a>
+          <p class="text-neutral-400 text-sm leading-relaxed max-w-xs">
+            Portail académique d'entraide, de partage de ressources et de suivi étudiant à Kinshasa.
+          </p>
+        </div>
+
+        <!-- Colonne 2 : Adresse & Contact -->
+        <div class="lg:col-span-3 space-y-5 text-sm">
+          <div>
+            <h3 class="text-[11px] font-bold uppercase tracking-[0.16em] text-neutral-500 mb-2">Adresse</h3>
+            <p class="text-neutral-300 leading-relaxed">Campus ULC-Icam<br />Kinshasa, RDC</p>
+          </div>
+          <div>
+            <h3 class="text-[11px] font-bold uppercase tracking-[0.16em] text-neutral-500 mb-2">Contact</h3>
+            <a href="mailto:bde@ulc-icam.com" class="text-neutral-300 hover:text-accent transition-colors">
+              bde@ulc-icam.com
+            </a>
+          </div>
+        </div>
+
+        <!-- Colonne 3 : Services -->
+        <div class="lg:col-span-3">
+          <h3 class="text-[11px] font-bold uppercase tracking-[0.16em] text-neutral-500 mb-4">Ressources & Services</h3>
+          <ul class="space-y-2.5 text-sm text-neutral-300">
+            <li><a href="#ressources" class="hover:text-accent transition-colors">Bibliothèque collaborative</a></li>
+            <li><a href="#ressources" class="hover:text-accent transition-colors">Déposer une ressource</a></li>
+            <li><a href="#problemes" class="hover:text-accent transition-colors">Signaler un problème</a></li>
+            <li><a href="#problemes" class="hover:text-accent transition-colors">Tableau de suivi</a></li>
+          </ul>
+        </div>
+
+        <!-- Colonne 4 : Liens rapides -->
+        <div class="lg:col-span-2">
+          <h3 class="text-[11px] font-bold uppercase tracking-[0.16em] text-neutral-500 mb-4">Navigation</h3>
+          <ul class="space-y-2.5 text-sm text-neutral-300">
+            <li><a href="#accueil" class="hover:text-accent transition-colors">Accueil</a></li>
+            <li><a href="#ressources" class="hover:text-accent transition-colors">Ressources</a></li>
+            <li><a href="#problemes" class="hover:text-accent transition-colors">Problèmes & suivi</a></li>
+            <li><a href="#avis" class="hover:text-accent transition-colors">Donner son avis</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barre de copyright inférieure -->
+    <div class="border-t border-white/10 bg-[#181818]">
+      <div class="max-w-[1180px] mx-auto px-4 sm:px-6 py-5 text-center text-xs text-neutral-400">
+        © <span id="current-year"></span> <strong class="text-white font-semibold">BDE ULC-Icam</strong>. Tous droits réservés • Kinshasa, RDC.
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT INTERACTIF -->
+  <script>
+    // Notification Toast (sans alert())
+    const toastEl = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-message');
+    const toastDot = document.getElementById('toast-dot');
+    let toastTimer;
+
+    function showToast(message, isPrimary = false) {
+      if (!toastEl || !toastMsg || !toastDot) return;
+      toastMsg.textContent = message;
+      toastDot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${isPrimary ? 'bg-primary' : 'bg-accent'}`;
+      toastEl.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toastEl.classList.remove('translate-y-4', 'opacity-0');
+      });
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toastEl.classList.add('hidden'), 300);
+      }, 3200);
+    }
+
+    // Année dynamique
+    const currentYearEl = document.getElementById('current-year');
+    if (currentYearEl) currentYearEl.textContent = new Date().getFullYear();
+
+    // ---------------- MENU MOBILE ASIDE (À DROITE) ----------------
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileCloseBtn = document.getElementById('mobile-close-btn');
+    const mobileAside = document.getElementById('mobile-aside');
+    const mobileBackdrop = document.getElementById('mobile-backdrop');
+
+    function openMobileMenu() {
+      if (!mobileAside || !mobileBackdrop) return;
+      mobileAside.classList.add('is-open');
+      mobileBackdrop.classList.remove('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileMenu() {
+      if (!mobileAside || !mobileBackdrop) return;
+      mobileAside.classList.remove('is-open');
+      mobileBackdrop.classList.add('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = '';
+    }
+
+    if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileMenu);
+    if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', closeMobileMenu);
+    if (mobileBackdrop) mobileBackdrop.addEventListener('click', closeMobileMenu);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMobileMenu();
+    });
+
+    // ---------------- TRANSITION RIDEAU bg-soft SUR LES LIENS INTERNES ----------------
+    const curtain = document.getElementById('section-curtain');
+    const curtainTitle = document.getElementById('curtain-title');
+    let isTransitioning = false;
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const targetId = link.getAttribute('href');
+        if (!targetId || targetId === '#') return;
+        const targetEl = document.querySelector(targetId);
+        if (!targetEl) return;
+
+        e.preventDefault();
+        closeMobileMenu();
+
+        if (isTransitioning) return;
+        isTransitioning = true;
+
+        const label = targetEl.dataset.sectionTitle || link.textContent.trim();
+        if (curtainTitle) curtainTitle.textContent = label;
+
+        curtain.classList.remove('exit-up');
+        // Force reflow
+        void curtain.offsetWidth;
+        curtain.classList.add('cover');
+
+        setTimeout(() => {
+          const prevBehavior = document.documentElement.style.scrollBehavior;
+          document.documentElement.style.scrollBehavior = 'auto';
+          const headerOffset = 72;
+          const topPos = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - headerOffset);
+          window.scrollTo(0, topPos);
+          document.documentElement.style.scrollBehavior = prevBehavior;
+
+          curtain.classList.remove('cover');
+          curtain.classList.add('exit-up');
+
+          setTimeout(() => {
+            curtain.classList.add('no-transition');
+            curtain.classList.remove('exit-up');
+            void curtain.offsetWidth;
+            curtain.classList.remove('no-transition');
+            isTransitioning = false;
+          }, 560);
+        }, 560);
+      });
+    });
+
+    // ---------------- AVIS & ÉTOILES (localStorage) ----------------
+    const defaultReviews = [
+      { id: 1, author: "David M. • Ingénieur 1", rating: 5, comment: "Super initiative ! Les annales de thermodynamique m'ont vraiment aidé à préparer mon partiel.", date: "25/12/2026" },
+      { id: 2, author: "Grâce L. • Prépa 2", rating: 4, comment: "Interface très claire aux couleurs du BDE. Hâte de voir encore plus de TP corrigés.", date: "22/12/2026" }
+    ];
+
+    let reviews = JSON.parse(localStorage.getItem('bde_ulc_reviews')) || defaultReviews;
+    let selectedRating = 5;
+    const starButtons = document.querySelectorAll('.star-btn');
+    const reviewsList = document.getElementById('reviews-list');
+
+    function updateStars(rating) {
+      starButtons.forEach(btn => {
+        const val = parseInt(btn.dataset.value, 10);
+        btn.classList.toggle('text-accent', val <= rating);
+        btn.classList.toggle('text-silverline', val > rating);
+      });
+    }
+
+    function renderReviews() {
+      if (!reviewsList) return;
+      reviewsList.innerHTML = reviews.slice(0, 4).map(r => `
+        <div class="bg-white rounded-2xl p-5 shadow-card border border-borderline/60">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-semibold text-sm text-dark">${r.author}</span>
+            <span class="text-xs text-muted">${r.date}</span>
+          </div>
+          <div class="text-accent text-sm mb-2">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+          <p class="text-sm text-muted leading-relaxed">${r.comment}</p>
+        </div>
+      `).join('');
+    }
+
+    starButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedRating = parseInt(btn.dataset.value, 10);
+        updateStars(selectedRating);
+      });
+    });
+
+    const feedbackForm = document.getElementById('feedback-form');
+    if (feedbackForm) {
+      feedbackForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const author = document.getElementById('feedback-author').value.trim() || "Étudiant ULC-Icam";
+        const comment = document.getElementById('feedback-comment').value.trim();
+        if (!comment) return;
+        reviews.unshift({
+          id: Date.now(),
+          author,
+          rating: selectedRating,
+          comment,
+          date: new Date().toLocaleDateString('fr-FR')
+        });
+        localStorage.setItem('bde_ulc_reviews', JSON.stringify(reviews));
+        feedbackForm.reset();
+        selectedRating = 5;
+        updateStars(selectedRating);
+        renderReviews();
+        showToast("Merci pour votre avis !");
+      });
+    }
+
+    updateStars(selectedRating);
+    renderReviews();
+
+    // ---------------- SCROLL REVEAL DIRECTIONNEL ----------------
+    const revealTargets = document.querySelectorAll('.reveal-section, .reveal-item');
+    if (revealTargets.length) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          } else {
+            entry.target.classList.remove('is-visible');
+            if (entry.boundingClientRect.top < 0) {
+              entry.target.classList.add('from-top');
+            } else {
+              entry.target.classList.remove('from-top');
+            }
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      revealTargets.forEach((el) => observer.observe(el));
+    }
+
+    // ---------------- PARALLAXE SUR LES CARTES ASYMÉTRIQUES ----------------
+    const parallaxCards = document.querySelectorAll('.parallax-card');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (parallaxCards.length && !prefersReducedMotion) {
+      let ticking = false;
+      const updateParallax = () => {
+        const viewportCenter = window.innerHeight / 2;
+        parallaxCards.forEach((card) => {
+          const rect = card.getBoundingClientRect();
+          const distance = rect.top + rect.height / 2 - viewportCenter;
+          const speed = parseFloat(card.dataset.parallax) || 0.09;
+          const offset = Math.max(-42, Math.min(42, distance * speed));
+          card.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+        });
+        ticking = false;
+      };
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateParallax);
+          ticking = true;
+        }
+      }, { passive: true });
+      updateParallax();
+    }
+  </script>
+</body>
+</html>
